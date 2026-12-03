@@ -1,26 +1,31 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import s from "./home.module.css";
+import { track } from "@/lib/track";
 
 type T = {
   what: string; whatHint: string; name: string; phone: string; consent: string; submit: string;
-  required: string; invalidPhone: string; consentError: string; pending: string;
+  required: string; invalidPhone: string; consentError: string; sending: string; success: string; error: string;
   files: string; filesHint: string; filesRemove: string; filesTooBig: string;
 };
 
-const MAX_BYTES = 20 * 1024 * 1024;
+// Vercel functions accept 4.5 MB per request, so files stay under 4 MB.
+const MAX_BYTES = 4 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp,.zip";
 const size = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
 type Errors = Partial<Record<"what" | "name" | "phone" | "consent" | "files", string>>;
 
-// Request form: description, name and phone. Sending is NOT connected yet (no
-// mail/CRM endpoint exists in the project); on a valid submit it says so
-// plainly instead of pretending to send.
+// Request form: description, name, phone and files. Sent to /api/anfrage,
+// which mails the team and adds a row to the requests sheet. The page, the
+// referrer and UTM tags go along, so every request has its source and "door".
 export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
   const [errors, setErrors] = useState<Errors>({});
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  // Time the form was shown: requests sent within 3 s are treated as bots.
+  const shown = useRef(0);
+  useEffect(() => { shown.current = Date.now(); }, []);
   const [files, setFiles] = useState<File[]>([]);
 
   // Files are kept in state (not only in the input) so one can be removed
@@ -35,9 +40,11 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
   }
   const total = files.reduce((n, f) => n + f.size, 0);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const next: Errors = {};
     if (!String(f.get("what") || "").trim()) next.what = t.required;
     if (!String(f.get("name") || "").trim()) next.name = t.required;
@@ -47,7 +54,28 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
     if (!f.get("consent")) next.consent = t.consentError;
     if (total > MAX_BYTES) next.files = t.filesTooBig;
     setErrors(next);
-    setDone(Object.keys(next).length === 0);
+    if (Object.keys(next).length) return;
+
+    f.delete("files");
+    files.forEach((file) => f.append("files", file));
+    const url = new URL(window.location.href);
+    f.set("page", url.pathname);
+    f.set("referrer", document.referrer);
+    ["utm_source", "utm_medium", "utm_campaign"].forEach((k) => f.set(k, url.searchParams.get(k) || ""));
+    f.set("t", String(shown.current));
+
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/anfrage", { method: "POST", body: f });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("success");
+      setFiles([]);
+      form.reset();
+      track("anfrage-gesendet", { seite: url.pathname, dateien: files.length });
+    } catch (err) {
+      setStatus("error");
+      track("anfrage-fehler", { seite: url.pathname, grund: String(err).slice(0, 40) });
+    }
   }
 
   const err = (k: keyof Errors) => errors[k] ? <span className={s.fieldError} id={`${id}-${k}-err`}>{errors[k]}</span> : null;
@@ -55,6 +83,8 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
 
   return (
     <form className={s.form} onSubmit={onSubmit} noValidate>
+      {/* Spam trap: hidden from people, filled in by bots */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }} />
       <label className={s.fieldWrap} htmlFor={`${id}-what`}>
         <span>{t.what}</span>
         <textarea id={`${id}-what`} name="what" rows={5} placeholder={t.whatHint} {...aria("what")} />
@@ -102,8 +132,12 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
         <span>{t.consent}</span>
       </label>
       {err("consent")}
-      <button type="submit" className={`${s.pill} ${s.pillDark} ${s.submit}`}>{t.submit}</button>
-      {done && <p className={s.formNote} role="status">{t.pending}</p>}
+      <button type="submit" className={`${s.pill} ${s.pillDark} ${s.submit}`} disabled={status === "sending"} aria-busy={status === "sending"}>
+        {status === "sending" ? t.sending : t.submit}
+      </button>
+      {(status === "success" || status === "error") && (
+        <p className={s.formNote} role="status" aria-live="polite">{status === "success" ? t.success : t.error}</p>
+      )}
     </form>
   );
 }

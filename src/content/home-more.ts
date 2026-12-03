@@ -51,7 +51,9 @@ type More = {
       required: string;
       invalidPhone: string;
       consentError: string;
-      pending: string;
+      sending: string;
+      success: string;
+      error: string;
       files: string;
       filesHint: string;
       filesRemove: string;
@@ -166,10 +168,12 @@ export const more: Record<Lang, More> = {
         invalidPhone: "Bitte eine Telefonnummer angeben",
         consentError: "Bitte bestätigen Sie die Einwilligung",
         files: "Dateien anhängen",
-        filesHint: "Pflichtenheft, Skizzen oder Screenshots: PDF, Word, Excel, Bilder oder ZIP, bis 20 MB",
+        filesHint: "Pflichtenheft, Skizzen oder Screenshots: PDF, Word, Excel, Bilder oder ZIP, bis 4 MB",
         filesRemove: "Entfernen",
-        filesTooBig: "Die Dateien sind zusammen größer als 20 MB",
-        pending: `Das Formular wird gerade eingerichtet und versendet noch nicht. Bis dahin erreichen Sie uns unter ${PHONE}`,
+        filesTooBig: "Die Dateien sind zusammen größer als 4 MB",
+        sending: "Wird gesendet",
+        success: "Danke, Ihre Anfrage ist angekommen. Wir melden uns innerhalb eines Werktags",
+        error: `Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ${PHONE}`,
       },
     },
     footer: { links: legal, rights: "© 2026 VP agency" },
@@ -268,10 +272,12 @@ export const more: Record<Lang, More> = {
         invalidPhone: "Укажите номер телефона",
         consentError: "Подтвердите согласие",
         files: "Прикрепить файлы",
-        filesHint: "ТЗ, наброски или скриншоты: PDF, Word, Excel, картинки или ZIP, до 20 МБ",
+        filesHint: "ТЗ, наброски или скриншоты: PDF, Word, Excel, картинки или ZIP, до 4 МБ",
         filesRemove: "Убрать",
-        filesTooBig: "Файлы вместе больше 20 МБ",
-        pending: `Форма ещё подключается и пока не отправляет. До этого позвоните нам: ${PHONE}`,
+        filesTooBig: "Файлы вместе больше 4 МБ",
+        sending: "Отправляем",
+        success: "Спасибо, заявка пришла. Ответим в течение рабочего дня",
+        error: `Не получилось отправить. Попробуйте ещё раз или позвоните нам: ${PHONE}`,
       },
     },
     footer: { links: legal, rights: "© 2026 VP agency" },

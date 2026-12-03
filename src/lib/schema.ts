@@ -19,7 +19,9 @@ export interface Crumb {
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    // ProfessionalService is a LocalBusiness: with the address it lets search
+    // engines show the agency for regional queries (Siegen, NRW).
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${SITE.url}/#organization`,
     name: SITE.name,
     legalName: COMPANY.name,
@@ -35,6 +37,12 @@ export function organizationSchema() {
       addressLocality: COMPANY.city,
       addressCountry: "DE",
     },
+    image: absoluteUrl(SITE.ogImage),
+    areaServed: { "@type": "Country", name: "Deutschland" },
+    knowsLanguage: ["de", "en"],
+    // Profiles that exist (LinkedIn, Google Business Profile): add their URLs
+    // to SITE.sameAs once they are live.
+    ...(SITE.sameAs.length ? { sameAs: [...SITE.sameAs] } : {}),
   };
 }
 

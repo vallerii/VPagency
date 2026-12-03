@@ -7,14 +7,14 @@ import { itemListSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projekte — Websites und Portale für Industrie und B2B",
+  title: "Projekte: Websites für Industrie und B2B",
   description:
     "Relaunches für Industrie- und B2B-Unternehmen aus Produktion, Messtechnik, Verpackung und Bau: Ausgangslage, Umsetzung und was sich für den Kunden verändert hat.",
   path: "/projekte",
 });
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang = langOf((await searchParams).lang);
+export default function Page() {
+  const lang = langOf();
   return (
     <InnerShell lang={lang}>
       <CasesHub lang={lang} />

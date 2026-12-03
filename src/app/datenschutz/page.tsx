@@ -92,6 +92,11 @@ export default function DatenschutzPage() {
           Einwilligung ist jederzeit widerrufbar.
         </LegalText>
 
+        <LegalText>
+          Der Hoster hat seinen Sitz in den USA. Die Datenübertragung in die USA wird auf das
+          EU-US Data Privacy Framework gestützt, unter dem Vercel zertifiziert ist.
+        </LegalText>
+
         <LegalHeading>Auftragsverarbeitung</LegalHeading>
         <LegalText>
           Wir haben einen Vertrag über Auftragsverarbeitung (AVV) zur Nutzung des oben
@@ -320,12 +325,21 @@ export default function DatenschutzPage() {
 
         <LegalHeading>Anfrageformular auf dieser Website</LegalHeading>
         <LegalText>
-          Über das Anfrageformular auf dieser Website können Sie uns in wenigen Schritten
-          mitteilen, welches Projekt Sie umsetzen möchten, in welcher Branche Sie tätig sind
-          und wie wir Sie erreichen können. Ihre Angaben aus dem Anfrageformular inklusive der
-          von Ihnen dort angegebenen Kontaktdaten werden zwecks Bearbeitung der Anfrage und für
-          den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne
-          Ihre Einwilligung weiter.
+          Über das Anfrageformular können Sie uns Ihr Anliegen beschreiben, Ihren Namen und
+          Ihre Telefonnummer angeben und Dateien anhängen. Zusammen mit der Anfrage übermitteln
+          wir technisch, von welcher Seite dieser Website sie gesendet wurde, die zuvor
+          besuchte Seite (Referrer) und gegebenenfalls Kampagnenparameter aus dem Link
+          (UTM-Parameter). So sehen wir, über welchen Weg Anfragen zu uns kommen. Ihre Angaben
+          werden zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns
+          gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+        </LegalText>
+        <LegalText>
+          Die Anfrage wird per E-Mail über den Mailserver unseres E-Mail-Anbieters an unser
+          Team zugestellt und zur Bearbeitung in einer Tabelle in Google Sheets (Google
+          Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) erfasst. Mit den
+          eingesetzten Dienstleistern bestehen Verträge über Auftragsverarbeitung. Soweit
+          dabei Daten in die USA übertragen werden, stützt sich die Übermittlung auf das
+          EU-US Data Privacy Framework, unter dem Google zertifiziert ist.
         </LegalText>
         <LegalText>
           Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO,
@@ -355,6 +369,22 @@ export default function DatenschutzPage() {
           ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten
           Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs.
           1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).
+        </LegalText>
+
+        <LegalHeading>Webanalyse mit Umami</LegalHeading>
+        <LegalText>
+          Diese Website nutzt den Analysedienst Umami Cloud (Umami Software, Inc.) mit
+          Datenspeicherung in der EU. Umami setzt keine Cookies und speichert keine
+          Informationen auf Ihrem Endgerät. Erfasst werden in anonymisierter Form die
+          aufgerufenen Seiten, die verweisende Seite, Gerätetyp, Browser, Land sowie Klicks auf
+          Links und Schaltflächen dieser Website. Ein Rückschluss auf Ihre Person ist nicht
+          möglich; IP-Adressen werden nicht gespeichert.
+        </LegalText>
+        <LegalText>
+          Die Nutzung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein
+          berechtigtes Interesse daran, zu verstehen, wie unsere Website genutzt wird, und sie
+          zu verbessern. Wenn Ihr Browser das Signal „Do Not Track“ sendet, findet keine
+          Erfassung statt.
         </LegalText>
 
         <LegalHeading>Lokal gehostete Schriftarten</LegalHeading>

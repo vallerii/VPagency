@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { SITE, absoluteUrl } from "@/data/site";
 
+// Home page and site-wide defaults. Positioning of 29.10.2026: the client
+// describes the task, we find the right solution and build it; region Siegen.
+export const HOME_TITLE = "Digitalagentur Siegen: Websites, Shops und Systeme | VP agency";
+export const HOME_DESCRIPTION =
+  "Websites, Online-Shops, Systeme und Automatisierung aus Siegen. Sie beschreiben, was Sie brauchen, wir finden die passende Lösung und setzen sie um";
+
 interface PageMetaInput {
   title: string;
   description: string;

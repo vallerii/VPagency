@@ -43,7 +43,7 @@ export const home: Record<Lang, HomeCopy> = {
     navCta: "Anfrage senden",
     menu: "Menü",
     hero: {
-      title: "Digitale Lösungen für Ihr Unternehmen",
+      title: "Erzählen Sie uns, was Sie brauchen. Wir finden die beste Lösung für Sie",
       lead: "Wir entwickeln Websites, Online-Shops, Systeme und Automatisierungen für Ihr Unternehmen. Ob etwas nicht mehr rundläuft, ein fertiges Pflichtenheft vorliegt oder etwas Neues entstehen soll: Wir sehen es uns an und setzen es um",
       cta: "Projekt besprechen",
       secondary: "Ihr Fall ist nicht dabei?",

@@ -12,24 +12,22 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.id }));
 }
 
-type P = { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> };
+type P = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params, searchParams }: P): Promise<Metadata> {
+export async function generateMetadata({ params }: P): Promise<Metadata> {
   const sv = getService((await params).slug);
   if (!sv) return { title: "Leistung" };
-  const { lang } = await searchParams;
   return {
     title: sv.seo.title,
     description: sv.seo.description,
     alternates: { canonical: `/leistungen/${sv.id}` },
-    ...(lang === "ru" ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
-export default async function Page({ params, searchParams }: P) {
+export default async function Page({ params }: P) {
   const sv = getService((await params).slug);
   if (!sv) notFound();
-  const lang = langOf((await searchParams).lang);
+  const lang = langOf();
   // Services whose long-form content exists get the full page; the rest
   // keep the short layout until their content is written.
   const page = getServicePage(sv.id);

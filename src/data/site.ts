@@ -12,7 +12,9 @@ export const SITE = {
    * Organization schema points at; the two must not be the same file.
    */
   ogImage: "/og.png",
-} as const;
+  /** Public profiles for schema.org sameAs (LinkedIn page, Google Business Profile). */
+  sameAs: [] as string[],
+};
 
 /** Absolute URL for a site-relative path ("/leistungen" -> "https://…/leistungen"). */
 export function absoluteUrl(path: string) {

@@ -20,24 +20,22 @@ export function generateStaticParams() {
   return techs.map((x) => ({ slug: x.id }));
 }
 
-type P = { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> };
+type P = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params, searchParams }: P): Promise<Metadata> {
+export async function generateMetadata({ params }: P): Promise<Metadata> {
   const x = getTech((await params).slug);
   if (!x) return { title: "Technologie" };
-  const { lang } = await searchParams;
   return {
     title: x.seo.title,
     description: x.seo.description,
     alternates: { canonical: `/technologien/${x.id}` },
-    ...(lang === "ru" ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
-export default async function Page({ params, searchParams }: P) {
+export default async function Page({ params }: P) {
   const x = getTech((await params).slug);
   if (!x) notFound();
-  const lang = langOf((await searchParams).lang);
+  const lang = langOf();
   // Technologies whose long-form content exists get the full page
   const page = getTechPage(x.id);
   const wp = x.id === "wordpress" ? wordpressPage : undefined;

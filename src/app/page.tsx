@@ -11,14 +11,14 @@ import s from "@/components/home/home.module.css";
 import { services } from "@/content/catalog";
 import { JsonLd } from "@/components/JsonLd";
 import { itemListSchema } from "@/lib/schema";
+import { pageMetadata, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string }> }): Promise<Metadata> {
-  const { lang } = await searchParams;
-  return { alternates: { canonical: "/" }, ...(lang === "ru" ? { robots: { index: false, follow: false } } : {}) };
-}
+export const metadata: Metadata = {
+  ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
+  title: { absolute: HOME_TITLE },
+};
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  await searchParams;
+export default function Home() {
   const lang: Lang = "de";
   return (
     <div className={s.root} lang={lang}>

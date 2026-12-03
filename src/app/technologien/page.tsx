@@ -4,14 +4,17 @@ import { TechHub } from "@/components/home/Inner";
 import { techs } from "@/content/catalog";
 import { JsonLd } from "@/components/JsonLd";
 import { itemListSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string }> }): Promise<Metadata> {
-  const { lang } = await searchParams;
-  return { title: "Technologien", alternates: { canonical: "/technologien" }, ...(lang === "ru" ? { robots: { index: false, follow: false } } : {}) };
-}
+export const metadata: Metadata = pageMetadata({
+  title: "Technologien: WordPress, Shopify, Laravel und KI",
+  description:
+    "Wir wählen die Plattform passend zur Aufgabe: WordPress für Websites, Shopify für Shops, Laravel für Systeme, Schnittstellen zu ERP und Buchhaltung, KI-Tools",
+  path: "/technologien",
+});
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang = langOf((await searchParams).lang);
+export default function Page() {
+  const lang = langOf();
   return (
     <InnerShell lang={lang}>
       <TechHub lang={lang} />

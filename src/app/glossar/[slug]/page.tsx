@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { definedTermSchema } from "@/lib/schema";
 import { pageMetadata, clampDescription } from "@/lib/seo";
 
-type P = { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> };
+type P = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return GLOSSAR.map((t) => ({ slug: t.slug }));
@@ -18,17 +18,17 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const term = getTerm(slug);
   if (!term) return {};
   return pageMetadata({
-    title: `${term.term} — einfach erklärt`,
+    title: `${term.term} einfach erklärt`,
     description: clampDescription(term.definition),
     path: `/glossar/${slug}`,
   });
 }
 
-export default async function Page({ params, searchParams }: P) {
+export default async function Page({ params }: P) {
   const { slug } = await params;
   const term = getTerm(slug);
   if (!term) notFound();
-  const lang = langOf((await searchParams).lang);
+  const lang = langOf();
   return (
     <InnerShell lang={lang}>
       <GlossarTermPage lang={lang} term={term} />

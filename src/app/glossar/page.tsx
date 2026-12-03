@@ -7,14 +7,14 @@ import { itemListSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Glossar — Digitalbegriffe in verständlichem Deutsch",
+  title: "Glossar: Digitalbegriffe in verständlichem Deutsch",
   description:
     "Conversion, Checkout, Schnittstelle, SLA: die Begriffe aus Angeboten und Agenturgesprächen, jeweils in zwei Sätzen erklärt und mit dem, was sie für Ihr Geschäft bedeuten.",
   path: "/glossar",
 });
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang = langOf((await searchParams).lang);
+export default function Page() {
+  const lang = langOf();
   return (
     <InnerShell lang={lang}>
       <GlossarHub lang={lang} />

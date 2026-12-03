@@ -12,7 +12,7 @@ import { COMPANY } from "@/data/legal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Impressum",
-  description: `Anbieterkennzeichnung nach § 5 TMG für ${COMPANY.domain}.`,
+  description: `Anbieterkennzeichnung für ${COMPANY.domain}`,
   path: "/impressum",
 });
 
@@ -20,7 +20,7 @@ export default function ImpressumPage() {
   return (
     <LegalLayout
       title="Impressum"
-      intro={`Angaben gemäß § 5 TMG für die Website ${COMPANY.domain}.`}
+      intro={`Angaben zum Anbieter der Website ${COMPANY.domain}`}
       currentPath="/impressum"
     >
       <LegalSection title="Anbieter">

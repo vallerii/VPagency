@@ -4,14 +4,17 @@ import { ServicesHub } from "@/components/home/Inner";
 import { services } from "@/content/catalog";
 import { JsonLd } from "@/components/JsonLd";
 import { itemListSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string }> }): Promise<Metadata> {
-  const { lang } = await searchParams;
-  return { title: "Leistungen", alternates: { canonical: "/leistungen" }, ...(lang === "ru" ? { robots: { index: false, follow: false } } : {}) };
-}
+export const metadata: Metadata = pageMetadata({
+  title: "Leistungen: Websites, Shops, Systeme und KI",
+  description:
+    "Websites, Online-Shops, Systeme und Portale, Automatisierung, KI und Betreuung nach dem Start. Sie beschreiben die Aufgabe, wir finden die Lösung",
+  path: "/leistungen",
+});
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang = langOf((await searchParams).lang);
+export default function Page() {
+  const lang = langOf();
   return (
     <InnerShell lang={lang}>
       <ServicesHub lang={lang} />

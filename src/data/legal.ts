@@ -7,7 +7,7 @@
 //     legal entity that actually operates vpagency.de. They are the
 //     entity behind the Sandstraße 31 address; if the site is operated by
 //     a different company, every one of these fields has to change, not
-//     just the brand name (§ 5 TMG / § 18 MStV).
+//     just the brand name (§ 5 DDG / § 18 MStV).
 //   • `hosting` must name the provider this site is really hosted with.
 //   • The legal texts themselves are drafted from the standard German
 //     boilerplate and adapted to what this site does — they are not a
@@ -18,7 +18,7 @@ export const COMPANY = {
   brand: "VP agency",
   /** The domain the legal texts refer to. */
   domain: "vpagency.de",
-  /** The legal entity operating the website (§ 5 TMG). */
+  /** The legal entity operating the website (§ 5 DDG). */
   name: "Poosch Consulting GmbH",
   street: "Sandstraße 31",
   zip: "57072",
@@ -37,14 +37,16 @@ export const COMPANY = {
   contentResponsible: "Phil Poosch",
 } as const;
 
+// The site runs on Vercel (decision 03.12.2026). Check the address against
+// the current Vercel privacy notice and sign Vercel's DPA before launch.
 export const HOSTING = {
-  name: "ALL-INKL.COM – Neue Medien Münnich, Inh. René Münnich",
-  address: "Hauptstraße 68, 02742 Friedersdorf",
-  privacyUrl: "https://all-inkl.com/datenschutzinformationen/",
+  name: "Vercel Inc.",
+  address: "440 N Barranca Ave #4133, Covina, CA 91723, USA",
+  privacyUrl: "https://vercel.com/legal/privacy-policy",
 } as const;
 
 /** Last editorial revision of the AGB / Datenschutzerklärung. */
-export const LEGAL_VERSION = "September 2026";
+export const LEGAL_VERSION = "Dezember 2026";
 
 export const LEGAL_LINKS = [
   { href: "/impressum", label: "Impressum" },
