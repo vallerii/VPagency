@@ -12,7 +12,7 @@
  * Columns Status, Beratung, Projekt and Notiz are for the team: fill them by
  * hand to count requests → consultations → paid projects per door and source.
  */
-const HEADERS = ['Eingang', 'Name', 'Telefon', 'Anliegen', 'Seite', 'Tür', 'Quelle', 'Referrer', 'Dateien', 'Status', 'Beratung', 'Projekt', 'Notiz'];
+const HEADERS = ['Eingang', 'Name', 'Telefon', 'E-Mail', 'Typ', 'Anliegen', 'Seite', 'Tür', 'Quelle', 'Referrer', 'Dateien', 'Status', 'Beratung', 'Projekt', 'Notiz'];
 
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);
@@ -22,6 +22,6 @@ function doPost(e) {
   }
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
-  sheet.appendRow([data.at, data.name, data.phone, data.what, data.page, data.door, data.source, data.referrer, data.files, 'neu', '', '', '']);
+  sheet.appendRow([data.at, data.name, data.phone, data.email, data.entry, data.what, data.page, data.door, data.source, data.referrer, data.files, 'neu', '', '', '']);
   return ContentService.createTextOutput('ok');
 }

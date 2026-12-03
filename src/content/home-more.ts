@@ -51,6 +51,12 @@ type More = {
       required: string;
       invalidPhone: string;
       consentError: string;
+      entry: string;
+      entryProblem: string;
+      entryTask: string;
+      entryError: string;
+      email: string;
+      invalidEmail: string;
       sending: string;
       success: string;
       error: string;
@@ -158,10 +164,16 @@ export const more: Record<Lang, More> = {
       phone: PHONE,
       email: EMAIL,
       form: {
+        entry: "Womit kommen Sie zu uns?",
+        entryProblem: "Etwas läuft nicht rund oder ich habe eine Idee",
+        entryTask: "Ich weiß schon, was gebaut werden soll",
+        entryError: "Bitte wählen Sie eine Option",
         what: "Beschreiben Sie Ihre Aufgabe oder Idee",
         whatHint: "Ein paar Sätze genügen: was gerade nicht rundläuft oder was Sie vorhaben",
         name: "Ihr Name",
         phone: "Telefon",
+        email: "E-Mail (optional)",
+        invalidEmail: "Bitte eine gültige E-Mail-Adresse angeben",
         consent: "Ich bin einverstanden, dass VP agency meine Angaben zur Bearbeitung der Anfrage verwendet",
         submit: "Projekt besprechen",
         required: "Bitte ausfüllen",
@@ -263,9 +275,15 @@ export const more: Record<Lang, More> = {
       email: EMAIL,
       form: {
         what: "Опишите вашу задачу или идею",
+        entry: "С чем вы приходите?",
+        entryProblem: "Что-то не работает или есть идея",
+        entryTask: "Я уже знаю, что нужно сделать",
+        entryError: "Выберите вариант",
         whatHint: "Пары предложений достаточно: что происходит или что вы задумали",
         name: "Ваше имя",
         phone: "Телефон",
+        email: "E-mail (необязательно)",
+        invalidEmail: "Укажите корректный e-mail",
         consent: "Я согласен, что VP agency использует мои данные для обработки заявки",
         submit: "Обсудить задачу",
         required: "Заполните поле",

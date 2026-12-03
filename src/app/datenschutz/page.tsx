@@ -45,7 +45,7 @@ export default function DatenschutzPage() {
 
         <LegalHeading>Wie erfassen wir Ihre Daten?</LegalHeading>
         <LegalText>
-          Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen — etwa
+          Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen, etwa
           durch Angaben, die Sie in unser Anfrageformular eintragen. Andere Daten werden beim
           Besuch der Website automatisch durch unsere IT-Systeme erfasst. Das sind vor allem
           technische Daten (z. B. Internetbrowser, Betriebssystem oder Uhrzeit des
@@ -325,8 +325,8 @@ export default function DatenschutzPage() {
 
         <LegalHeading>Anfrageformular auf dieser Website</LegalHeading>
         <LegalText>
-          Über das Anfrageformular können Sie uns Ihr Anliegen beschreiben, Ihren Namen und
-          Ihre Telefonnummer angeben und Dateien anhängen. Zusammen mit der Anfrage übermitteln
+          Über das Anfrageformular können Sie uns Ihr Anliegen beschreiben, Ihren Namen,
+          Ihre Telefonnummer und freiwillig Ihre E-Mail-Adresse angeben und Dateien anhängen. Zusammen mit der Anfrage übermitteln
           wir technisch, von welcher Seite dieser Website sie gesendet wurde, die zuvor
           besuchte Seite (Referrer) und gegebenenfalls Kampagnenparameter aus dem Link
           (UTM-Parameter). So sehen wir, über welchen Weg Anfragen zu uns kommen. Ihre Angaben

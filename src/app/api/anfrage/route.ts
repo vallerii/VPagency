@@ -68,10 +68,14 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
+  const entry = str(f, "entry", 20);
+  const email = str(f, "email", 200);
   const what = str(f, "what", 5000);
   const name = str(f, "name", 200);
   const phone = str(f, "phone", 60);
-  if (!what || !name || phone.replace(/\D/g, "").length < 6 || !f.get("consent")) {
+  const entryOk = entry === "problem" || entry === "aufgabe";
+  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  if (!entryOk || !emailOk || !what || !name || phone.replace(/\D/g, "").length < 6 || !f.get("consent")) {
     return Response.json({ ok: false, error: "fields" }, { status: 400 });
   }
 
@@ -86,6 +90,8 @@ export async function POST(request: Request) {
   const utm = [str(f, "utm_source", 100), str(f, "utm_medium", 100), str(f, "utm_campaign", 100)].filter(Boolean).join(" / ");
   const door = doorOf(page);
   const source = sourceOf(utm, referrer);
+  // "problem": free consultation; "aufgabe": short task check and estimate.
+  const entryLabel = entry === "aufgabe" ? "Aufgabe (Projekt-Check)" : "Problem (Beratung)";
   const at = new Date().toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO, SHEET_WEBHOOK_URL, SHEET_WEBHOOK_SECRET } = process.env;
@@ -105,6 +111,8 @@ export async function POST(request: Request) {
   const rows: [string, string][] = [
     ["Name", name],
     ["Telefon", phone],
+    ["E-Mail", email || "–"],
+    ["Typ", entryLabel],
     ["Anliegen", what],
     ["Seite", page || "/"],
     ["Tür", door],
@@ -117,7 +125,8 @@ export async function POST(request: Request) {
     await transport.sendMail({
       from: MAIL_FROM || SMTP_USER,
       to: MAIL_TO,
-      subject: `Neue Anfrage: ${name} (${door})`,
+      replyTo: email || undefined,
+      subject: `Neue Anfrage: ${name} (${entry}, ${door})`,
       text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
       html: `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
         .map(([k, v]) => `<tr><td style="color:#666;vertical-align:top">${k}</td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
@@ -143,6 +152,8 @@ export async function POST(request: Request) {
           at,
           name,
           phone,
+          email,
+          entry,
           what,
           page: page || "/",
           door,

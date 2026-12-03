@@ -8,7 +8,10 @@
 
 import { SITE, absoluteUrl, routes } from "@/data/site";
 import { COMPANY } from "@/data/legal";
-import type { FaqItem } from "@/components/FAQ";
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
 
 export interface Crumb {
   name: string;

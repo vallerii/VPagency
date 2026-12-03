@@ -53,7 +53,7 @@ export const GLOSSAR_CLUSTERS: {
     id: "shop",
     title: "Online-Shop",
     description:
-      "Was im Verkaufsprozess passiert — vom Warenkorb bis zur bezahlten Bestellung.",
+      "Was im Verkaufsprozess passiert: vom Warenkorb bis zur bezahlten Bestellung.",
   },
   {
     id: "systeme",
@@ -77,7 +77,7 @@ export const GLOSSAR: GlossarTerm[] = [
     short:
       "Der Anteil der Besucher, die tatsächlich das tun, wofür die Seite gebaut wurde.",
     definition:
-      "Die Conversion-Rate ist der Anteil der Besucher, die eine gewünschte Handlung ausführen — eine Anfrage senden, anrufen oder bestellen. Bei 100 Besuchern und 3 Anfragen liegt sie bei 3 %.",
+      "Die Conversion-Rate ist der Anteil der Besucher, die eine gewünschte Handlung ausführen: eine Anfrage senden, anrufen oder bestellen. Bei 100 Besuchern und 3 Anfragen liegt sie bei 3 %.",
     importance: [
       "Sie beantwortet die Frage, die hinter fast jedem Website-Projekt steckt: Bringt der Auftritt Anfragen oder nur Besuche?",
       "Mehr Besucher einzukaufen ist teuer. Aus denselben Besuchern mehr Anfragen zu machen, ist in der Regel deutlich günstiger.",
@@ -94,7 +94,7 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Landingpage",
     aka: "Zielseite",
     short:
-      "Eine einzelne Seite mit genau einem Ziel — statt der ganzen Website als Umweg.",
+      "Eine einzelne Seite mit genau einem Ziel, statt der ganzen Website als Umweg.",
     definition:
       "Eine Landingpage ist eine eigenständige Seite, die auf ein einziges Angebot und eine einzige Handlung zugeschnitten ist. Sie hat bewusst weniger Auswege als eine normale Website-Seite.",
     importance: [
@@ -103,7 +103,7 @@ export const GLOSSAR: GlossarTerm[] = [
       "Sie macht Werbebudget messbar: eine Kampagne, eine Seite, eine Zahl.",
     ],
     example:
-      "Für eine Messe oder ein einzelnes Produkt lohnt sich eine eigene Seite mit genau diesem Angebot und einem Formular — statt Interessenten auf eine Startseite zu schicken, auf der sie erst wieder suchen müssen.",
+      "Für eine Messe oder ein einzelnes Produkt lohnt sich eine eigene Seite mit genau diesem Angebot und einem Formular, statt Interessenten auf eine Startseite zu schicken, auf der sie erst wieder suchen müssen.",
     relatedServices: ["websites"],
     relatedTerms: ["conversion-rate", "responsive-design"],
     cluster: "website",
@@ -114,14 +114,14 @@ export const GLOSSAR: GlossarTerm[] = [
     short:
       "Eine Website, die sich an jedes Gerät anpasst, statt auf dem Handy zu zerfallen.",
     definition:
-      "Responsive Design bedeutet, dass sich Layout und Inhalte automatisch an die Bildschirmgröße anpassen — Smartphone, Tablet, Notebook oder großer Monitor.",
+      "Responsive Design bedeutet, dass sich Layout und Inhalte automatisch an die Bildschirmgröße anpassen: Smartphone, Tablet, Notebook oder großer Monitor.",
     importance: [
       "Ein großer Teil der ersten Kontakte passiert heute unterwegs auf dem Handy. Was dort unbedienbar ist, ist verlorene Anfrage.",
-      "Suchmaschinen bewerten die mobile Fassung einer Seite als die maßgebliche — nicht die Desktop-Ansicht.",
+      "Suchmaschinen bewerten die mobile Fassung einer Seite als die maßgebliche, nicht die Desktop-Ansicht.",
       "Eine separate mobile Website zu pflegen kostet doppelt. Eine responsive Seite bleibt eine Seite.",
     ],
     example:
-      "Ein Interessent sieht Ihr Unternehmen abends auf dem Sofa auf dem Handy. Passt das Formular dort nicht auf den Bildschirm, ruft er am nächsten Morgen nicht an — er schreibt dem Wettbewerber.",
+      "Ein Interessent sieht Ihr Unternehmen abends auf dem Sofa auf dem Handy. Passt das Formular dort nicht auf den Bildschirm, ruft er am nächsten Morgen nicht an: er schreibt dem Wettbewerber.",
     relatedServices: ["websites", "ecommerce"],
     relatedTerms: ["landingpage", "conversion-rate"],
     cluster: "website",
@@ -131,11 +131,11 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "CMS",
     aka: "Content-Management-System, Redaktionssystem",
     short:
-      "Der Bereich, in dem Ihr Team Inhalte selbst ändert — ohne Entwickler.",
+      "Der Bereich, in dem Ihr Team Inhalte selbst ändert, ohne Entwickler.",
     definition:
       "Ein CMS ist der Verwaltungsbereich einer Website, in dem Texte, Bilder, News und Seiten ohne Programmierkenntnisse gepflegt werden können.",
     importance: [
-      "Ohne CMS wird jede Preisänderung und jede neue Stellenanzeige zu einem Ticket beim Dienstleister — mit Wartezeit und Rechnung.",
+      "Ohne CMS wird jede Preisänderung und jede neue Stellenanzeige zu einem Ticket beim Dienstleister, mit Wartezeit und Rechnung.",
       "Mit CMS entscheidet Ihr Marketing selbst, wann etwas online geht.",
       "Ein überladenes System ist allerdings genauso teuer: Wenn niemand im Team es bedienen mag, bleibt die Website trotzdem stehen.",
     ],
@@ -150,7 +150,7 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Checkout",
     aka: "Kassenprozess, Bestellabschluss",
     short:
-      "Der Weg vom vollen Warenkorb bis zur bezahlten Bestellung — die teuerste Strecke im Shop.",
+      "Der Weg vom vollen Warenkorb bis zur bezahlten Bestellung: die teuerste Strecke im Shop.",
     definition:
       "Der Checkout ist der Abschnitt eines Online-Shops, in dem aus einem Warenkorb eine bezahlte Bestellung wird: Adresse, Versandart, Zahlung, Bestätigung.",
     importance: [
@@ -159,7 +159,7 @@ export const GLOSSAR: GlossarTerm[] = [
       "Verbesserungen im Checkout wirken sofort auf den Umsatz, ohne dass ein einziger Besucher zusätzlich eingekauft werden muss.",
     ],
     example:
-      "Ein Kunde hat den Warenkorb gefüllt und soll dann erst ein Kundenkonto anlegen. Ein Teil dieser Kunden bricht genau an dieser Stelle ab — das Produkt war nie das Problem.",
+      "Ein Kunde hat den Warenkorb gefüllt und soll dann erst ein Kundenkonto anlegen. Ein Teil dieser Kunden bricht genau an dieser Stelle ab: das Produkt war nie das Problem.",
     relatedServices: ["ecommerce"],
     relatedTerms: ["warenkorbabbruch", "conversion-rate", "warenwirtschaft"],
     cluster: "shop",
@@ -175,10 +175,10 @@ export const GLOSSAR: GlossarTerm[] = [
     importance: [
       "Diese Kunden waren bereits entschieden. Sie zurückzugewinnen ist günstiger, als neue Interessenten zu suchen.",
       "Die Abbruchstelle verrät, woran es liegt: Versandkosten, Zahlart, Pflichtkonto oder ein Formular, das auf dem Handy nicht funktioniert.",
-      "Ohne Messung bleibt der Verlust unsichtbar — er taucht in keiner Rechnung auf.",
+      "Ohne Messung bleibt der Verlust unsichtbar: er taucht in keiner Rechnung auf.",
     ],
     example:
-      "Der Shop verkauft gut, aber die Umsätze bleiben hinter den Besucherzahlen zurück. Erst die Auswertung zeigt, in welchem Schritt die Kunden aussteigen — und dass ein einzelnes Pflichtfeld die Ursache war.",
+      "Der Shop verkauft gut, aber die Umsätze bleiben hinter den Besucherzahlen zurück. Erst die Auswertung zeigt, in welchem Schritt die Kunden aussteigen, und dass ein einzelnes Pflichtfeld die Ursache war.",
     relatedServices: ["ecommerce"],
     relatedTerms: ["checkout", "conversion-rate"],
     cluster: "shop",
@@ -188,16 +188,16 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Warenwirtschaftssystem",
     aka: "ERP, Warenwirtschaft",
     short:
-      "Das System, in dem Bestand, Einkauf und Bestellungen geführt werden — und das mit dem Shop reden sollte.",
+      "Das System, in dem Bestand, Einkauf und Bestellungen geführt werden, und das mit dem Shop reden sollte.",
     definition:
       "Ein Warenwirtschaftssystem verwaltet Artikel, Bestände, Einkauf und Aufträge. Ist es mit dem Shop verbunden, fließen Bestände und Bestellungen automatisch in beide Richtungen.",
     importance: [
-      "Ohne Verbindung pflegt jemand denselben Artikel zweimal — und irgendwann verkauft der Shop etwas, das im Lager nicht mehr liegt.",
+      "Ohne Verbindung pflegt jemand denselben Artikel zweimal, und irgendwann verkauft der Shop etwas, das im Lager nicht mehr liegt.",
       "Manuelle Übertragung ist nicht nur Zeitaufwand, sondern die häufigste Fehlerquelle im Tagesgeschäft.",
       "Mit Anbindung wächst das Sortiment, ohne dass die Zahl der Personen wächst, die es pflegen.",
     ],
     example:
-      "Bestände werden morgens aus dem Lager in eine Tabelle und abends in den Shop übertragen. Zwischen diesen beiden Zeitpunkten verkauft der Shop weiter — und genau dort entstehen die Stornos.",
+      "Bestände werden morgens aus dem Lager in eine Tabelle und abends in den Shop übertragen. Zwischen diesen beiden Zeitpunkten verkauft der Shop weiter, und genau dort entstehen die Stornos.",
     relatedServices: ["ecommerce", "automation"],
     relatedTerms: ["schnittstelle", "prozessautomatisierung", "checkout"],
     cluster: "shop",
@@ -209,14 +209,14 @@ export const GLOSSAR: GlossarTerm[] = [
     short:
       "Ein geschützter Bereich, in dem Kunden selbst nachsehen, statt bei Ihnen anzurufen.",
     definition:
-      "Ein Kundenportal ist ein passwortgeschützter Bereich, in dem Kunden oder Partner ihre eigenen Daten einsehen und Vorgänge selbst erledigen — Status, Dokumente, Bestellungen, Anfragen.",
+      "Ein Kundenportal ist ein passwortgeschützter Bereich, in dem Kunden oder Partner ihre eigenen Daten einsehen und Vorgänge selbst erledigen: Status, Dokumente, Bestellungen, Anfragen.",
     importance: [
       "Ein großer Teil der eingehenden Anrufe sind Statusfragen. Jede davon kostet einen Mitarbeiter Zeit und den Kunden Geduld.",
-      "Selbstbedienung ist rund um die Uhr verfügbar — Ihr Team nicht.",
+      "Selbstbedienung ist rund um die Uhr verfügbar, Ihr Team nicht.",
       "Das Portal entlastet genau die Person, an der sonst alles hängt.",
     ],
     example:
-      "Statt „Wie weit ist mein Auftrag?“ per Telefon sieht der Kunde den Status selbst — und Ihr Team bearbeitet in derselben Zeit neue Aufträge statt Rückfragen.",
+      "Statt „Wie weit ist mein Auftrag?“ per Telefon sieht der Kunde den Status selbst, und Ihr Team bearbeitet in derselben Zeit neue Aufträge statt Rückfragen.",
     relatedServices: ["custom-software", "support"],
     relatedTerms: ["individualsoftware", "schnittstelle", "cms"],
     cluster: "systeme",
@@ -226,16 +226,16 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Individualsoftware",
     aka: "Custom Software, Individuallösung",
     short:
-      "Software, die entlang Ihres Prozesses gebaut wird — statt den Prozess an das Tool anzupassen.",
+      "Software, die entlang Ihres Prozesses gebaut wird, statt den Prozess an das Tool anzupassen.",
     definition:
       "Individualsoftware wird für die konkreten Abläufe eines Unternehmens entwickelt, statt eine fertige Standardlösung einzukaufen und den Betrieb daran anzupassen.",
     importance: [
       "Standardtools decken die üblichen 80 % ab. Die restlichen 20 % sind oft genau das, womit ein Unternehmen sein Geld verdient.",
-      "Sie ist teurer in der Anschaffung und günstiger im Betrieb — sobald sie Arbeitszeit ersetzt, die sonst jeden Monat anfällt.",
+      "Sie ist teurer in der Anschaffung und günstiger im Betrieb, sobald sie Arbeitszeit ersetzt, die sonst jeden Monat anfällt.",
       "Nicht jede Aufgabe rechtfertigt sie. Wo eine fertige Lösung passt, ist die fertige Lösung die richtige Antwort.",
     ],
     example:
-      "Ein Betrieb bildet seine Kalkulation seit Jahren in einer gewachsenen Tabelle ab, die nur eine Person versteht. Genau an dieser Stelle zahlt sich ein eigenes System aus — nicht in der Buchhaltung, für die es fertige Programme gibt.",
+      "Ein Betrieb bildet seine Kalkulation seit Jahren in einer gewachsenen Tabelle ab, die nur eine Person versteht. Genau an dieser Stelle zahlt sich ein eigenes System aus, nicht in der Buchhaltung, für die es fertige Programme gibt.",
     relatedServices: ["custom-software"],
     relatedTerms: ["kundenportal", "schnittstelle", "prozessautomatisierung"],
     cluster: "systeme",
@@ -245,12 +245,12 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Schnittstelle",
     aka: "API, Integration",
     short:
-      "Die Verbindung, über die zwei Programme Daten austauschen — ohne dass jemand sie abtippt.",
+      "Die Verbindung, über die zwei Programme Daten austauschen, ohne dass jemand sie abtippt.",
     definition:
-      "Eine Schnittstelle ist eine technische Verbindung, über die zwei Systeme automatisch Daten austauschen — zum Beispiel Shop und Warenwirtschaft oder Website und CRM.",
+      "Eine Schnittstelle ist eine technische Verbindung, über die zwei Systeme automatisch Daten austauschen, zum Beispiel Shop und Warenwirtschaft oder Website und CRM.",
     importance: [
       "Jede Stelle, an der Daten von Hand kopiert werden, ist eine Stelle, an der Zeit verloren geht und Fehler entstehen.",
-      "Verbundene Systeme zeigen dieselbe Information überall gleich — das ist die Voraussetzung dafür, dass Auswertungen überhaupt stimmen.",
+      "Verbundene Systeme zeigen dieselbe Information überall gleich: das ist die Voraussetzung dafür, dass Auswertungen überhaupt stimmen.",
       "Nicht jedes System lässt sich verbinden. Was möglich ist, entscheidet sich vor dem Projekt, nicht während der Umsetzung.",
     ],
     example:
@@ -263,7 +263,7 @@ export const GLOSSAR: GlossarTerm[] = [
     slug: "prozessautomatisierung",
     term: "Prozessautomatisierung",
     short:
-      "Wiederkehrende Handgriffe übernimmt das System — Ihr Team entscheidet nur noch.",
+      "Wiederkehrende Handgriffe übernimmt das System, Ihr Team entscheidet nur noch.",
     definition:
       "Prozessautomatisierung bedeutet, dass wiederkehrende Arbeitsschritte von Software ausgeführt werden: Daten übertragen, Dokumente erzeugen, Benachrichtigungen auslösen, Anfragen zuordnen.",
     importance: [
@@ -272,7 +272,7 @@ export const GLOSSAR: GlossarTerm[] = [
       "Sie ist kein Selbstzweck: Ein schlecht definierter Prozess wird durch Automatisierung nur schneller falsch.",
     ],
     example:
-      "Eine eingehende Anfrage wird bisher gelesen, bewertet, weitergeleitet und in zwei Systeme eingetragen. Automatisiert bleibt davon eine Entscheidung übrig — der Rest passiert im Hintergrund.",
+      "Eine eingehende Anfrage wird bisher gelesen, bewertet, weitergeleitet und in zwei Systeme eingetragen. Automatisiert bleibt davon eine Entscheidung übrig, der Rest passiert im Hintergrund.",
     relatedServices: ["automation", "custom-software"],
     relatedTerms: ["schnittstelle", "lead-qualifizierung", "ki-assistent"],
     cluster: "betrieb",
@@ -287,7 +287,7 @@ export const GLOSSAR: GlossarTerm[] = [
       "Bei der Lead-Qualifizierung werden eingehende Anfragen anhand festgelegter Kriterien bewertet und eingeordnet, bevor sie in den Vertrieb gehen.",
     importance: [
       "Nicht jede Anfrage ist ein Auftrag. Ohne Vorsortierung verbringt der Vertrieb einen erheblichen Teil seiner Zeit mit Gesprächen, die nie zu einem Projekt führen.",
-      "Die Reihenfolge der Bearbeitung entscheidet mit über den Abschluss — wer zuerst antwortet, gewinnt häufiger.",
+      "Die Reihenfolge der Bearbeitung entscheidet mit über den Abschluss: wer zuerst antwortet, gewinnt häufiger.",
       "Die Kriterien kommen aus Ihrem Geschäft, nicht aus einem Tool. Software setzt sie nur um.",
     ],
     example:
@@ -301,11 +301,11 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "KI-Assistent",
     aka: "KI-Tool",
     short:
-      "Software, die klar umrissene Aufgaben übernimmt — für eine Aufgabe, nicht für alles.",
+      "Software, die klar umrissene Aufgaben übernimmt, für eine Aufgabe, nicht für alles.",
     definition:
       "Ein KI-Assistent ist ein Werkzeug, das eine klar abgegrenzte Aufgabe selbstständig erledigt: Anfragen vorsortieren, Texte entwerfen, Dokumente auslesen, Standardfragen beantworten.",
     importance: [
-      "Der Nutzen entsteht bei einer konkreten, häufig wiederkehrenden Aufgabe — nicht bei „KI im Unternehmen“ als Projektüberschrift.",
+      "Der Nutzen entsteht bei einer konkreten, häufig wiederkehrenden Aufgabe, nicht bei „KI im Unternehmen“ als Projektüberschrift.",
       "Er ersetzt keine Fachentscheidung. Er nimmt die Vorarbeit ab, die vor der Entscheidung liegt.",
       "Ergebnisse müssen überprüfbar sein. Wo ein Fehler teuer ist, bleibt die Freigabe beim Menschen.",
     ],
@@ -326,7 +326,7 @@ export const GLOSSAR: GlossarTerm[] = [
     importance: [
       "Ohne SLA ist „wir kümmern uns“ eine Absichtserklärung. Mit SLA ist es eine überprüfbare Zusage.",
       "Wenn ein Shop oder ein Portal stillsteht, ist die Reaktionszeit der Unterschied zwischen einer Störung und einem Umsatzausfall.",
-      "Die zugesagte Zeit sollte sich daran orientieren, was ein Ausfall Ihr Unternehmen tatsächlich kostet — nicht am Standardpaket.",
+      "Die zugesagte Zeit sollte sich daran orientieren, was ein Ausfall Ihr Unternehmen tatsächlich kostet, nicht am Standardpaket.",
     ],
     example:
       "Fällt die Bestellstrecke an einem Freitagnachmittag aus, entscheidet allein die vereinbarte Reaktionszeit darüber, ob das Wochenende Umsatz bringt oder nicht.",
@@ -339,7 +339,7 @@ export const GLOSSAR: GlossarTerm[] = [
     term: "Monitoring",
     aka: "Überwachung",
     short:
-      "Das System meldet Probleme selbst — statt dass ein Kunde sie meldet.",
+      "Das System meldet Probleme selbst, statt dass ein Kunde sie meldet.",
     definition:
       "Monitoring ist die laufende automatische Überwachung einer Website oder eines Systems: Erreichbarkeit, Fehler, Geschwindigkeit und Auslastung.",
     importance: [
@@ -348,7 +348,7 @@ export const GLOSSAR: GlossarTerm[] = [
       "Es liefert außerdem die Daten, um zu entscheiden, was als Nächstes verbessert werden sollte.",
     ],
     example:
-      "Das Bestellformular meldet seit Nacht Fehler. Mit Überwachung liegt die Meldung morgens im Postfach des Teams — ohne sie fällt es erst auf, wenn Anfragen ausbleiben.",
+      "Das Bestellformular meldet seit Nacht Fehler. Mit Überwachung liegt die Meldung morgens im Postfach des Teams, ohne sie fällt es erst auf, wenn Anfragen ausbleiben.",
     relatedServices: ["support"],
     relatedTerms: ["sla", "conversion-rate"],
     cluster: "betrieb",

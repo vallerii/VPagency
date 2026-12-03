@@ -6,6 +6,7 @@ import { track } from "@/lib/track";
 
 type T = {
   what: string; whatHint: string; name: string; phone: string; consent: string; submit: string;
+  entry: string; entryProblem: string; entryTask: string; entryError: string; email: string; invalidEmail: string;
   required: string; invalidPhone: string; consentError: string; sending: string; success: string; error: string;
   files: string; filesHint: string; filesRemove: string; filesTooBig: string;
 };
@@ -15,7 +16,9 @@ const MAX_BYTES = 4 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp,.zip";
 const size = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
-type Errors = Partial<Record<"what" | "name" | "phone" | "consent" | "files", string>>;
+type Errors = Partial<Record<"entry" | "what" | "name" | "phone" | "email" | "consent" | "files", string>>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Request form: description, name, phone and files. Sent to /api/anfrage,
 // which mails the team and adds a row to the requests sheet. The page, the
@@ -46,11 +49,14 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
     const form = e.currentTarget;
     const f = new FormData(form);
     const next: Errors = {};
+    if (!f.get("entry")) next.entry = t.entryError;
     if (!String(f.get("what") || "").trim()) next.what = t.required;
     if (!String(f.get("name") || "").trim()) next.name = t.required;
     const phone = String(f.get("phone") || "").replace(/[^\d+]/g, "");
     if (!phone) next.phone = t.required;
     else if (phone.replace(/\D/g, "").length < 6) next.phone = t.invalidPhone;
+    const email = String(f.get("email") || "").trim();
+    if (email && !EMAIL_RE.test(email)) next.email = t.invalidEmail;
     if (!f.get("consent")) next.consent = t.consentError;
     if (total > MAX_BYTES) next.files = t.filesTooBig;
     setErrors(next);
@@ -71,7 +77,7 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
       setStatus("success");
       setFiles([]);
       form.reset();
-      track("anfrage-gesendet", { seite: url.pathname, dateien: files.length });
+      track("anfrage-gesendet", { seite: url.pathname, typ: String(f.get("entry")), dateien: files.length });
     } catch (err) {
       setStatus("error");
       track("anfrage-fehler", { seite: url.pathname, grund: String(err).slice(0, 40) });
@@ -85,6 +91,20 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
     <form className={s.form} onSubmit={onSubmit} noValidate>
       {/* Spam trap: hidden from people, filled in by bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }} />
+      <fieldset className={s.entry} {...aria("entry")}>
+        <legend>{t.entry}</legend>
+        <div className={s.entryOptions}>
+          <label className={s.entryOption}>
+            <input type="radio" name="entry" value="problem" />
+            <span>{t.entryProblem}</span>
+          </label>
+          <label className={s.entryOption}>
+            <input type="radio" name="entry" value="aufgabe" />
+            <span>{t.entryTask}</span>
+          </label>
+        </div>
+        {err("entry")}
+      </fieldset>
       <label className={s.fieldWrap} htmlFor={`${id}-what`}>
         <span>{t.what}</span>
         <textarea id={`${id}-what`} name="what" rows={5} placeholder={t.whatHint} {...aria("what")} />
@@ -102,6 +122,11 @@ export function AnfrageForm({ t, id = "anf" }: { t: T; id?: string }) {
           {err("phone")}
         </label>
       </div>
+      <label className={s.fieldWrap} htmlFor={`${id}-email`}>
+        <span>{t.email}</span>
+        <input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" {...aria("email")} />
+        {err("email")}
+      </label>
       <div className={s.fileWrap}>
         <label className={s.fileDrop} htmlFor={`${id}-files`}>
           <span className={s.fileIcon} aria-hidden>
