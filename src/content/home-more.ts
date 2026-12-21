@@ -77,7 +77,7 @@ const legal = [
 
 // Placeholder contacts: confirm the real number and mailbox before launch.
 const PHONE = "+49 (0) 271 313 93 517";
-const EMAIL = "hello@vpagency.de";
+const EMAIL = "vpagency.de@gmail.com";
 
 export const more: Record<Lang, More> = {
   de: {

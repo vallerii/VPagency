@@ -99,7 +99,7 @@ Umami Cloud, регион EU, без cookies. Скрипт подключает�
 ## Перед запуском
 
 - [ ] Форма: переменные SMTP на Vercel, Redeploy, тестовая заявка дошла
-- [ ] `hello@vpagency.de`: пересылка на рабочую почту в KAS (адрес указан на сайте)
+- [x] Контактный адрес на сайте: vpagency.de@gmail.com (временно; позже ящик на домене)
 - [ ] `www.vpagency.de` → Vercel
 - [ ] Слить `launch-seo-blockers` в `main`
 - [ ] Umami: аккаунт (регион EU), ID сайта на Vercel

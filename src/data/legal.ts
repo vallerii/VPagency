@@ -26,7 +26,7 @@ export const COMPANY = {
   country: "Deutschland",
   phone: "+49 (0) 271 313 93 517",
   phoneHref: "+4927131393517",
-  email: "hello@vpagency.de",
+  email: "vpagency.de@gmail.com",
   register: {
     court: "Amtsgericht Siegen",
     number: "HRB 12741",
