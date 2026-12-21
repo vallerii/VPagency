@@ -1,66 +1,108 @@
-# VP agency — сайт
+# VP agency · Website
 
-Next.js 16 (App Router) + Tailwind CSS v4 + Framer Motion + Satoshi (Fontshare).
-
-## Структура страницы
-
-1. **Hero** (`src/components/Hero.tsx`) — эмоциональный первый экран: крупный
-   заголовок слева, живая 3D-композиция из блоков справа (`components/ui/box-loader.tsx`,
-   перекрашена в акцентный голубой).
-2. **«Как мы работаем?»** — заголовок блока в `src/app/page.tsx`, дальше сразу
-   идёт `StoryCanvas` — единая закреплённая сцена, где ~13 абстрактных модулей
-   (не иконки) собираются из хаоса в понятную систему по мере скролла.
-3. **Финальный CTA** (`FinalCTA.tsx` + `ContactForm.tsx`) — статично собранная
-   конструкция + форма; при успешной отправке центральный модуль-цель
-   «влетает» на своё место.
+Сайт https://vpagency.de. Next.js 16 (App Router), CSS Modules, хостинг Vercel.
+Язык сайта немецкий. Обновлено 21.12.2026.
 
 ## Запуск
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # проверка сборки перед пушем
 ```
 
-Откройте http://localhost:3000
+Для формы локально нужен файл `.env.local` (образец: `.env.example`).
 
-## Сборка
+## Где что лежит
 
-```bash
-npm run build
-npm start
-```
+| Что | Где |
+|---|---|
+| Тексты главной и общих блоков | `src/content/home.ts`, `src/content/home-more.ts` |
+| Услуги, технологии, каталог | `src/content/catalog.ts`, `service-pages.ts`, `tech-*.ts` |
+| Проекты (кейсы) | `src/content/cases.ts`, картинки в `public/projects` |
+| Глоссарий | `src/data/glossar.ts` |
+| Юридические данные (компания, хостинг) | `src/data/legal.ts` |
+| Компоненты страниц | `src/components/home/*` |
+| Стили и токены дизайна | `src/components/home/home.module.css` |
+| SEO: title, description, canonical | `src/lib/seo.ts`, metadata в `src/app/**/page.tsx` |
+| Разметка schema.org | `src/lib/schema.ts` |
+| Форма заявки (сервер) | `src/app/api/anfrage/route.ts` |
+| Форма заявки (интерфейс) | `src/components/home/AnfrageForm.tsx` |
+| Аналитика | `src/components/Analytics.tsx`, `src/lib/track.ts` |
+| Скрипт Google-таблицы заявок | `scripts/anfrage-sheet.gs` |
+| Бренд: профиль, контент, концепция | `brand/` |
 
-## Типографика
+Стайлгайд и маркетинговые документы ведутся в проекте Claude «vpagency»
+(`claude/styleguide.md`, план соцсетей, промпты для картинок).
 
-Satoshi подключён через Fontshare CDN (`<link>` в `src/app/layout.tsx`) —
-бесплатный шрифт, близкий по духу к Neue Montreal. Это внешняя зависимость
-(сайт обращается к api.fontshare.com у пользователя в браузере); если нужно
-полностью самостоятельный хостинг без внешних запросов — скачайте .woff2 с
-fontshare.com и подключите через `next/font/local`.
+## Правила текстов
 
-Шкала размеров:
-- Hero-заголовок: до 140px
-- Заголовки блоков: 96–110px
-- Описания: 26px
-- Подписи/эйбро: 18px
+- Пишем о ситуации владельца бизнеса, а не о технологиях.
+- В конце заголовков, предложений и описаний точку не ставим.
+- Длинное тире «—» в текстах сайта не используем.
+- На кнопках нет слова «kostenlos».
 
-## Структура компонентов
+## Форма заявки
 
-- `src/components/story/story-data.ts` — вся логика сцены StoryCanvas: 13
-  модулей, 3 кластера, хаотичные позиции (beat 0) и формула конвергенции
-  (кластер + затухающий радиус) для остальных 5 состояний, плюс тексты
-- `src/components/story/Module.tsx` — абстрактные «кусочки конструкции»
-  (lines / bars / dotgrid / wireframe / pill / flow / cornerdot / tick / node)
-- `src/components/story/StoryCanvas.tsx` — закреплённый экран 560vh; для
-  `prefers-reduced-motion` — статичный fallback без скролл-джекинга
-- `src/components/ui/box-loader.tsx` — декоративная 3D-анимация для Hero
-- `src/app/globals.css` — токены: тёплый белый `#FAFAF8`, графит `#171717`,
-  акцент `#84D8FF` / hover `#6CCFFF`
+Форма отправляет `POST /api/anfrage`. Сервер проверяет поля и защиту от ботов
+(скрытое поле, минимум 3 секунды на форме), отправляет письмо с файлами через
+SMTP и, если задан `SHEET_WEBHOOK_URL`, добавляет строку в Google-таблицу.
 
-## Что нужно доделать перед продакшеном
+С заявкой уходят: тип входа (`problem` или `aufgabe`), описание, имя, телефон,
+e-mail (необязательно), страница, «дверь», источник (UTM или referrer), файлы.
+Файлы до 4 МБ вместе: это лимит запроса на Vercel.
 
-- Подключить реальную отправку формы (сейчас имитация) — `ContactForm.tsx`,
-  функция `handleSubmit`.
-- Заменить email в футере (`hello@vpagency.de`).
-- При желании — самостоятельный хостинг шрифта Satoshi (см. раздел
-  «Типографика» выше) вместо Fontshare CDN.
+Без настроек SMTP сервер отвечает 503, а форма показывает телефон.
+
+### Переменные окружения (Vercel → Settings → Environment Variables)
+
+Отмечать окружения **Production** и **Preview**. После добавления или
+изменения переменных нужен **Redeploy**: старые сборки их не видят.
+
+| Переменная | Сейчас (временно) |
+|---|---|
+| SMTP_HOST | smtp.gmail.com |
+| SMTP_PORT | 465 |
+| SMTP_USER | vpagency.de@gmail.com |
+| SMTP_PASS | пароль приложения Google (16 символов), не обычный пароль |
+| MAIL_FROM | `VP agency Website <vpagency.de@gmail.com>` |
+| MAIL_TO | vpagency.de@gmail.com |
+| SHEET_WEBHOOK_URL, SHEET_WEBHOOK_SECRET | не заданы (таблица не подключена) |
+| NEXT_PUBLIC_UMAMI_WEBSITE_ID | не задан (аналитика не подключена) |
+
+Позже временный Gmail заменить ящиком на домене (почта домена обслуживается
+ALL-INKL, MX уже настроен).
+
+## Аналитика
+
+Umami Cloud, регион EU, без cookies. Скрипт подключается, только если задан
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID`. События: `anfrage-oeffnen`, `anfrage-gesendet`,
+`anfrage-fehler`, `telefon`, `email`, `leistung`, `technik`, `projekt`,
+остальные клики `klick` (с текстом, страницей и областью).
+
+## Домен и DNS
+
+- DNS и почта домена: ALL-INKL (KAS), ns5/ns6.kasserver.com.
+- `vpagency.de` ведёт на Vercel.
+- `www.vpagency.de` пока ведёт на старый сервер ALL-INKL: нужно добавить www
+  в Vercel (Domains, редирект на vpagency.de) и поменять запись `www` в KAS.
+
+## Ветки и выкладка
+
+- `main` = живой сайт.
+- `launch-seo-blockers` = SEO, рабочая форма, аналитика, обновлённые
+  юридические тексты. Тестовая сборка Vercel:
+  https://vp-agency-git-launch-seo-blockers-valleriis-projects.vercel.app
+  (открывается только после входа в Vercel). После проверки формы
+  ветка сливается в `main`.
+
+## Перед запуском
+
+- [ ] Форма: переменные SMTP на Vercel, Redeploy, тестовая заявка дошла
+- [ ] `hello@vpagency.de`: пересылка на рабочую почту в KAS (адрес указан на сайте)
+- [ ] `www.vpagency.de` → Vercel
+- [ ] Слить `launch-seo-blockers` в `main`
+- [ ] Umami: аккаунт (регион EU), ID сайта на Vercel
+- [ ] Google Search Console и Bing Webmaster Tools (проверка через DNS в KAS)
+- [ ] Impressum и Datenschutz проверены юристом; договоры обработки данных
+      с Vercel, Google, Umami
